@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neurodivergent Identity & Self-Advocacy — ND Affinity Group</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary-teal: #5EEAD4;
+            --deep-teal: #14B8A6;
+            --soft-purple: #C084FC;
+            --gentle-lavender: #B19CD9;
+            --warm-rose: #FDA4AF;
+            --calm-blue: #93C5FD;
+            --sage: #87A878;
+            --midnight: #1E293B;
+            --slate: #475569;
+            --warm-gray: #6B6B6B;
+            --pearl: #F8FAFC;
+            --gradient-calm: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-nature: linear-gradient(135deg, #5EEAD4 0%, #93C5FD 100%);
+            --gradient-warm: linear-gradient(135deg, #FDA4AF 0%, #C084FC 100%);
+            --gradient-earth: linear-gradient(135deg, #87A878 0%, #7BA7BC 100%);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea10 0%, #764ba210 100%);
+            min-height: 100vh;
+            color: var(--midnight);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Background shapes */
+        .bg-shape {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.22;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .bg-1 { width: 380px; height: 380px; background: var(--gentle-lavender); top: -130px; right: -100px; animation: float 26s infinite ease-in-out; }
+        .bg-2 { width: 420px; height: 420px; background: var(--primary-teal); bottom: -160px; left: -160px; animation: float 22s infinite ease-in-out; animation-delay: -7s; }
+        .bg-3 { width: 260px; height: 260px; background: var(--warm-rose); top: 45%; right: 8%; animation: float 18s infinite ease-in-out; animation-delay: -13s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0,0) scale(1); }
+            33% { transform: translate(25px,-25px) scale(1.08); }
+            66% { transform: translate(-18px,18px) scale(0.93); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(22px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.18; }
+            50% { transform: scale(1.1); opacity: 0.28; }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            animation: fadeIn 0.8s ease both;
+        }
+
+        .header-eyebrow {
+            display: inline-block;
+            background: rgba(94, 234, 212, 0.15);
+            color: var(--deep-teal);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(94, 234, 212, 0.3);
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            background: var(--gradient-calm);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+            margin-bottom: 0.6rem;
+        }
+
+        .subtitle {
+            color: var(--warm-gray);
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        /* Nav pills */
+        .nav-pills {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .nav-pill {
+            padding: 0.65rem 1.6rem;
+            border-radius: 50px;
+            background: white;
+            border: 2px solid transparent;
+            color: var(--slate);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .nav-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.11);
+        }
+
+        .nav-pill.active {
+            background: var(--gradient-nature);
+            color: white;
+            box-shadow: 0 4px 18px rgba(94,234,212,0.35);
+        }
+
+        /* Phase indicator */
+        .phase-track {
+            display: flex;
+            gap: 0.4rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .phase-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(94, 234, 212, 0.25);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .phase-dot.active {
+            background: var(--deep-teal);
+            transform: scale(1.3);
+        }
+
+        .phase-dot.done {
+            background: rgba(94, 234, 212, 0.6);
+        }
+
+        /* Page system */
+        .page { display: none; animation: fadeIn 0.55s ease both; }
+        .page.active { display: block; }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.07);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: var(--gradient-nature);
+        }
+
+        .card.warm::before { background: var(--gradient-warm); }
+        .card.earth::before { background: var(--gradient-earth); }
+        .card.calm::before { background: var(--gradient-calm); }
+
+        .card h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--midnight);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .icon-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .icon-nature { background: var(--gradient-nature); }
+        .icon-warm { background: var(--gradient-warm); }
+        .icon-earth { background: var(--gradient-earth); }
+        .icon-calm { background: var(--gradient-calm); }
+
+        .timing-badge {
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: rgba(94,234,212,0.12);
+            color: var(--deep-teal);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            border: 1px solid rgba(94,234,212,0.25);
+            margin-left: auto;
+        }
+
+        /* Rose Bud Thorn */
+        .rbt-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.25rem;
+            margin: 1.5rem 0;
+        }
+
+        .rbt-card {
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .rbt-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .rbt-rose { background: rgba(253, 164, 175, 0.1); border-color: rgba(253, 164, 175, 0.4); }
+        .rbt-bud { background: rgba(135, 168, 120, 0.1); border-color: rgba(135, 168, 120, 0.4); }
+        .rbt-thorn { background: rgba(192, 132, 252, 0.1); border-color: rgba(192, 132, 252, 0.4); }
+
+        .rbt-symbol {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .rbt-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--midnight);
+            margin-bottom: 0.4rem;
+        }
+
+        .rbt-desc {
+            font-size: 0.9rem;
+            color: var(--slate);
+        }
+
+        /* Topic question */
+        .topic-question {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.06) 0%, rgba(118, 75, 162, 0.06) 100%);
+            border-left: 4px solid;
+            border-image: var(--gradient-calm) 1;
+            padding: 1.25rem 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin-top: 1.5rem;
+        }
+
+        .topic-question .tq-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--slate);
+            margin-bottom: 0.5rem;
+        }
+
+        .topic-question p {
+            color: var(--midnight);
+            font-size: 1.05rem;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* Pass reminder */
+        .pass-reminder {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            background: rgba(94, 234, 212, 0.08);
+            border: 1px solid rgba(94, 234, 212, 0.25);
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            margin-top: 1.25rem;
+            font-size: 0.92rem;
+            color: var(--slate);
+        }
+
+        .pass-reminder .sym {
+            color: var(--deep-teal);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        /* Expandable psychoed cards */
+        .psych-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .psych-card {
+            background: var(--pearl);
+            border-radius: 16px;
+            border: 1.5px solid rgba(94, 234, 212, 0.18);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .psych-card:hover {
+            border-color: var(--primary-teal);
+            box-shadow: 0 6px 25px rgba(94, 234, 212, 0.15);
+        }
+
+        .psych-header {
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            user-select: none;
+        }
+
+        .psych-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .psych-symbol {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .psych-symbol.teal { background: rgba(94, 234, 212, 0.15); color: var(--deep-teal); }
+        .psych-symbol.purple { background: rgba(192, 132, 252, 0.15); color: #9333ea; }
+        .psych-symbol.rose { background: rgba(253, 164, 175, 0.2); color: #e11d48; }
+        .psych-symbol.sage { background: rgba(135, 168, 120, 0.2); color: #4a7c59; }
+        .psych-symbol.blue { background: rgba(147, 197, 253, 0.2); color: #2563eb; }
+
+        .psych-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--midnight);
+        }
+
+        .psych-toggle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(94, 234, 212, 0.12);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--deep-teal);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .psych-toggle.open {
+            background: var(--deep-teal);
+            color: white;
+            transform: rotate(45deg);
+        }
+
+        .psych-body {
+            display: none;
+            padding: 0 1.5rem 1.5rem;
+            color: var(--slate);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            animation: slideUp 0.3s ease both;
+        }
+
+        .psych-body.open { display: block; }
+
+        .psych-body ul {
+            list-style: none;
+            margin-top: 0.75rem;
+        }
+
+        .psych-body ul li {
+            padding: 0.4rem 0;
+            padding-left: 1.25rem;
+            position: relative;
+        }
+
+        .psych-body ul li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: var(--primary-teal);
+            font-size: 0.6rem;
+            top: 0.65rem;
+        }
+
+        /* Discussion questions */
+        .discussion-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.25rem;
+        }
+
+        .disc-question {
+            background: linear-gradient(135deg, rgba(253, 164, 175, 0.06) 0%, rgba(192, 132, 252, 0.06) 100%);
+            border: 1.5px solid rgba(192, 132, 252, 0.2);
+            border-radius: 14px;
+            padding: 1.25rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .disc-question:hover {
+            border-color: rgba(192, 132, 252, 0.4);
+            transform: translateX(4px);
+            box-shadow: 0 4px 16px rgba(192, 132, 252, 0.1);
+        }
+
+        .disc-q-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #9333ea;
+            margin-bottom: 0.4rem;
+        }
+
+        .disc-q-text {
+            color: var(--midnight);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Breakout section */
+        .breakout-card {
+            background: linear-gradient(135deg, rgba(94, 234, 212, 0.06) 0%, rgba(147, 197, 253, 0.06) 100%);
+            border: 2px solid rgba(94, 234, 212, 0.25);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 1.25rem;
+        }
+
+        .breakout-card h4 {
+            color: var(--deep-teal);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .breakout-prompts {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .breakout-prompts li {
+            background: white;
+            border-radius: 10px;
+            padding: 0.9rem 1.1rem;
+            font-size: 0.95rem;
+            color: var(--slate);
+            border: 1px solid rgba(94, 234, 212, 0.15);
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .bp-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--gradient-nature);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.05rem;
+        }
+
+        /* Takeaways */
+        .takeaway-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-top: 1.25rem;
+        }
+
+        .takeaway-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.9rem;
+            padding: 1rem 1.2rem;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid rgba(135, 168, 120, 0.2);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+        }
+
+        .takeaway-list li:hover {
+            transform: translateX(4px);
+            border-color: rgba(135, 168, 120, 0.45);
+        }
+
+        .takeaway-sym {
+            color: var(--sage);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        /* Closing checkout */
+        .checkout-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 1.25rem;
+        }
+
+        .checkout-option {
+            background: white;
+            border: 2px solid rgba(94, 234, 212, 0.2);
+            border-radius: 14px;
+            padding: 1.25rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-option:hover, .checkout-option.selected {
+            border-color: var(--primary-teal);
+            box-shadow: 0 4px 18px rgba(94, 234, 212, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .checkout-option.selected {
+            background: rgba(94, 234, 212, 0.06);
+        }
+
+        .checkout-sym {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .checkout-label {
+            font-weight: 700;
+            color: var(--midnight);
+            margin-bottom: 0.25rem;
+            font-size: 0.95rem;
+        }
+
+        .checkout-desc {
+            font-size: 0.85rem;
+            color: var(--slate);
+        }
+
+        /* Self-advocacy builder */
+        .advocacy-builder {
+            margin-top: 1.5rem;
+        }
+
+        .builder-step {
+            margin-bottom: 1.25rem;
+        }
+
+        .builder-label {
+            font-weight: 600;
+            color: var(--midnight);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .step-num-sm {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--gradient-calm);
+            color: white;
+            font-size: 0.72rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        textarea, input, select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 2px solid rgba(94, 234, 212, 0.25);
+            border-radius: 12px;
+            font-size: 0.97rem;
+            font-family: inherit;
+            background: white;
+            color: var(--midnight);
+            transition: all 0.3s ease;
+            resize: vertical;
+        }
+
+        textarea:focus, input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+            box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.1);
+        }
+
+        textarea { min-height: 90px; }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            background: var(--gradient-nature);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.97rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(94, 234, 212, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(94, 234, 212, 0.42);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--deep-teal);
+            border: 2px solid var(--primary-teal);
+            box-shadow: none;
+            margin-left: 0.75rem;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(94, 234, 212, 0.07);
+        }
+
+        /* Generated script display */
+        .script-output {
+            display: none;
+            background: linear-gradient(135deg, rgba(94, 234, 212, 0.05) 0%, rgba(147, 197, 253, 0.05) 100%);
+            border: 2px solid rgba(94, 234, 212, 0.3);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            animation: slideUp 0.4s ease both;
+        }
+
+        .script-output.show { display: block; }
+        .script-output h4 { color: var(--deep-teal); margin-bottom: 1rem; font-size: 1.1rem; }
+        .script-output p { color: var(--midnight); font-size: 1.05rem; line-height: 1.8; }
+        .script-output .script-text {
+            background: white;
+            border-radius: 12px;
+            padding: 1.25rem;
+            border-left: 4px solid var(--primary-teal);
+            font-style: italic;
+            color: var(--midnight);
+        }
+
+        /* Crisis footer */
+        .crisis-footer {
+            margin-top: 3rem;
+            padding: 1.5rem 2rem;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid rgba(94, 234, 212, 0.2);
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--slate);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .crisis-footer strong { color: var(--midnight); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .container { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            .nav-pills { gap: 0.5rem; }
+            .nav-pill { padding: 0.55rem 1.1rem; font-size: 0.85rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-shape bg-1"></div>
+    <div class="bg-shape bg-2"></div>
+    <div class="bg-shape bg-3"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="header-eyebrow">ND Affinity Group</div>
+            <h1>Neurodivergent Identity<br>& Self-Advocacy</h1>
+            <p class="subtitle">Knowing who you are — and asking for what you need</p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-pills">
+            <button class="nav-pill active" onclick="showPage(0, this)">Opening</button>
+            <button class="nav-pill" onclick="showPage(1, this)">Learning</button>
+            <button class="nav-pill" onclick="showPage(2, this)">Discussion</button>
+            <button class="nav-pill" onclick="showPage(3, this)">Practice</button>
+            <button class="nav-pill" onclick="showPage(4, this)">Self-Advocacy</button>
+            <button class="nav-pill" onclick="showPage(5, this)">Closing</button>
+        </div>
+
+        <!-- Phase dots -->
+        <div class="phase-track" id="phaseDots">
+            <div class="phase-dot active" onclick="showPage(0, null, 0)"></div>
+            <div class="phase-dot" onclick="showPage(1, null, 1)"></div>
+            <div class="phase-dot" onclick="showPage(2, null, 2)"></div>
+            <div class="phase-dot" onclick="showPage(3, null, 3)"></div>
+            <div class="phase-dot" onclick="showPage(4, null, 4)"></div>
+            <div class="phase-dot" onclick="showPage(5, null, 5)"></div>
+        </div>
+
+        <!-- ======== PAGE 0: OPENING CHECK-IN ======== -->
+        <div class="page active" id="page0">
+
+            <div class="card">
+                <h2>
+                    <div class="icon-circle icon-nature" aria-hidden="true">✦</div>
+                    Opening Check-In
+                    <span class="timing-badge">10–12 min</span>
+                </h2>
+
+                <p style="color: var(--slate); margin-bottom: 1.25rem;">
+                    Welcome everyone. Before we begin, a few reminders: passes are always okay on any prompt — 
+                    you can share all three, just one, or say "I'm here and passing today." Fidgets, movement, 
+                    and cameras off are all welcome. This is your space.
+                </p>
+
+                <!-- Rose Bud Thorn -->
+                <h3 style="color: var(--deep-teal); margin-bottom: 1rem; font-size: 1.1rem;">Rose, Bud & Thorn</h3>
+
+                <div class="rbt-grid">
+                    <div class="rbt-card rbt-rose">
+                        <span class="rbt-symbol">✿</span>
+                        <div class="rbt-label">Rose</div>
+                        <div class="rbt-desc">Something good, bright, or appreciated from your week</div>
+                    </div>
+                    <div class="rbt-card rbt-bud">
+                        <span class="rbt-symbol">❀</span>
+                        <div class="rbt-label">Bud</div>
+                        <div class="rbt-desc">Something you're looking forward to or starting to grow</div>
+                    </div>
+                    <div class="rbt-card rbt-thorn">
+                        <span class="rbt-symbol">✧</span>
+                        <div class="rbt-label">Thorn</div>
+                        <div class="rbt-desc">A challenge, difficulty, or something that's been hard</div>
+                    </div>
+                </div>
+
+                <!-- Topic question -->
+                <div class="topic-question">
+                    <div class="tq-label">+ Today's Topic Question</div>
+                    <p>"When you think about the word 'neurodivergent' — does it feel like a label that fits you, one you're still trying on, or something else entirely?"</p>
+                </div>
+
+                <div class="pass-reminder">
+                    <span class="sym">◇</span>
+                    <div><strong>Passes are always welcome.</strong> Share what feels right. Sitting with the question is enough.</div>
+                </div>
+            </div>
+
+            <div class="card earth">
+                <h2>
+                    <div class="icon-circle icon-earth" aria-hidden="true">≋</div>
+                    Framing for Today
+                    <span class="timing-badge">2 min</span>
+                </h2>
+                <p style="color: var(--slate); line-height: 1.8; margin-bottom: 1rem;">
+                    Today's group is about two things that go hand in hand: <strong>identity</strong> — understanding who 
+                    you are as a neurodivergent person — and <strong>self-advocacy</strong> — communicating your needs 
+                    in a world that wasn't built with your brain in mind.
+                </p>
+                <p style="color: var(--slate); line-height: 1.8; margin-bottom: 1rem;">
+                    Identity and self-advocacy are deeply personal. There's no right answer about how you 
+                    see yourself, what labels feel true, or how much you share with others. We're here to 
+                    explore together — not to arrive at conclusions.
+                </p>
+                <p style="color: var(--slate); line-height: 1.8;">
+                    This content is designed to be relevant whether you identify as autistic, ADHD, 
+                    dyslexic, dyspraxic, or simply as someone whose brain works differently. All 
+                    presentations and self-understandings are welcome here.
+                </p>
+            </div>
+
+            <div style="text-align: right;">
+                <button class="btn" onclick="showPage(1)">Learning Context →</button>
+            </div>
+
+        </div>
+
+        <!-- ======== PAGE 1: PSYCHOEDUCATION ======== -->
+        <div class="page" id="page1">
+
+            <div class="card">
+                <h2>
+                    <div class="icon-circle icon-calm" aria-hidden="true">◎</div>
+                    What Is Neurodivergent Identity?
+                    <span class="timing-badge">15–18 min</span>
+                </h2>
+                <p style="color: var(--slate); margin-bottom: 1.5rem;">
+                    Tap each section to explore. You don't need to read everything — let your curiosity guide you.
+                </p>
+
+                <div class="psych-grid">
+
+                    <div class="psych-card">
+                        <div class="psych-header" onclick="togglePsych(this)">
+                            <div class="psych-header-left">
+                                <div class="psych-symbol teal">◈</div>
+                                <div class="psych-title">Identity vs. Diagnosis</div>
+                            </div>
+                            <button class="psych-toggle" tabindex="-1">+</button>
+                        </div>
+                        <div class="psych-body">
+                            <p>A <strong>diagnosis</strong> is a clinical label that describes how your brain differs from neurotypical norms. 
+                            <strong>Identity</strong> is how you make meaning of who you are — it's personal, evolving, and yours to define.</p>
+                            <ul>
+                                <li>You can have a diagnosis and not identify with the label</li>
+                                <li>You can identify as neurodivergent without a formal diagnosis</li>
+                                <li>Identity can shift over time as you learn more about yourself</li>
+                                <li>There's no "right" way to relate to being neurodivergent</li>
+                            </ul>
+                            <p style="margin-top: 0.75rem; font-style: italic; color: var(--warm-gray);">
+                                Research by Damian Milton and others highlights that neurodivergent people deserve 
+                                self-determination in how they identify — not just how clinicians categorize them.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="psych-card">
+                        <div class="psych-header" onclick="togglePsych(this)">
+                            <div class="psych-header-left">
+                                <div class="psych-symbol purple">◭</div>
+                                <div class="psych-title">The Late Diagnosis Experience</div>
+                            </div>
+                            <button class="psych-toggle" tabindex="-1">+</button>
+                        </div>
+                        <div class="psych-body">
+                            <p>Many neurodivergent people aren't diagnosed until adolescence or adulthood. This can bring a complicated mix of emotions:</p>
+                            <ul>
+                                <li><strong>Relief:</strong> "There's a reason I struggled. I'm not broken."</li>
+                                <li><strong>Grief:</strong> "What if I'd known sooner? What did I miss?"</li>
+                                <li><strong>Anger:</strong> "Why didn't anyone catch this?"</li>
+                                <li><strong>Confusion:</strong> "If this is me, who was I before?"</li>
+                                <li><strong>Identity disruption:</strong> Re-interpreting your whole history</li>
+                            </ul>
+                            <p style="margin-top: 0.75rem; color: var(--slate);">
+                                All of these reactions are completely valid. Late diagnosis doesn't make your identity any 
+                                less real — it just means you're rebuilding your story with new information.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="psych-card">
+                        <div class="psych-header" onclick="togglePsych(this)">
+                            <div class="psych-header-left">
+                                <div class="psych-symbol rose">✿</div>
+                                <div class="psych-title">Neurodivergent Strengths</div>
+                            </div>
+                            <button class="psych-toggle" tabindex="-1">+</button>
+                        </div>
+                        <div class="psych-body">
+                            <p>Neurodivergent brains aren't just "deficits with some upsides" — they're genuinely different ways of processing the world. Common strengths include:</p>
+                            <ul>
+                                <li>Deep focus and expertise in areas of interest (hyperfocus)</li>
+                                <li>Pattern recognition and systems thinking</li>
+                                <li>Creative and lateral problem-solving</li>
+                                <li>Heightened empathy and sensitivity</li>
+                                <li>Authenticity and directness in communication</li>
+                                <li>Persistence and tenacity</li>
+                            </ul>
+                            <p style="margin-top: 0.75rem; font-style: italic; color: var(--warm-gray);">
+                                Note: Acknowledging strengths isn't about toxic positivity — it's about having a 
+                                complete picture of yourself beyond what systems have labeled as deficits.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="psych-card">
+                        <div class="psych-header" onclick="togglePsych(this)">
+                            <div class="psych-header-left">
+                                <div class="psych-symbol sage">◆</div>
+                                <div class="psych-title">Internalized Ableism</div>
+                            </div>
+                            <button class="psych-toggle" tabindex="-1">+</button>
+                        </div>
+                        <div class="psych-body">
+                            <p><strong>Internalized ableism</strong> is when we absorb society's negative messages about disability and difference — 
+                            and start to believe them about ourselves.</p>
+                            <ul>
+                                <li>"I should be able to do this like everyone else"</li>
+                                <li>"I'm lazy / dramatic / too sensitive"</li>
+                                <li>"If I just tried harder, I'd be fine"</li>
+                                <li>Shame about needing accommodations</li>
+                                <li>Hiding your needs so you seem "normal"</li>
+                            </ul>
+                            <p style="margin-top: 0.75rem; color: var(--slate);">
+                                Recognizing internalized ableism is a first step toward self-compassion. 
+                                You didn't create these messages — you absorbed them from a world that 
+                                wasn't designed for your brain.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="psych-card">
+                        <div class="psych-header" onclick="togglePsych(this)">
+                            <div class="psych-header-left">
+                                <div class="psych-symbol blue">≋</div>
+                                <div class="psych-title">Community & Belonging</div>
+                            </div>
+                            <button class="psych-toggle" tabindex="-1">+</button>
+                        </div>
+                        <div class="psych-body">
+                            <p>One of the most powerful aspects of neurodivergent identity is finding community with 
+                            others who share your experience. Research consistently shows that connection with 
+                            "like others" reduces shame and increases wellbeing.</p>
+                            <ul>
+                                <li>Online ND communities offer 24/7 connection</li>
+                                <li>Groups like this one create in-person belonging</li>
+                                <li>Shared vocabulary ("masking," "RSD," "spoon theory") creates understanding</li>
+                                <li>Community validates experiences that neurotypical spaces often dismiss</li>
+                            </ul>
+                            <p style="margin-top: 0.75rem; color: var(--slate);">
+                                You don't have to figure out your identity alone. Other neurodivergent people 
+                                have likely asked the same questions you're asking.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="psych-card">
+                        <div class="psych-header" onclick="togglePsych(this)">
+                            <div class="psych-header-left">
+                                <div class="psych-symbol teal">◇</div>
+                                <div class="psych-title">What Is Self-Advocacy?</div>
+                            </div>
+                            <button class="psych-toggle" tabindex="-1">+</button>
+                        </div>
+                        <div class="psych-body">
+                            <p><strong>Self-advocacy</strong> means understanding your needs, rights, and strengths — 
+                            and communicating them effectively to get support, accommodations, or understanding.</p>
+                            <ul>
+                                <li>Knowing what you need (which requires self-knowledge)</li>
+                                <li>Believing you have the right to ask for it</li>
+                                <li>Communicating clearly in ways that work for you</li>
+                                <li>Navigating systems (school, work, healthcare) to access support</li>
+                                <li>Deciding who deserves to know your needs — you choose</li>
+                            </ul>
+                            <p style="margin-top: 0.75rem; font-style: italic; color: var(--warm-gray);">
+                                Self-advocacy is a skill, not a personality trait. It can be learned, practiced, 
+                                and shaped to fit your communication style.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                <button class="btn btn-secondary" onclick="showPage(0)">← Opening</button>
+                <button class="btn" onclick="showPage(2)">Discussion →</button>
+            </div>
+
+        </div>
+
+        <!-- ======== PAGE 2: LARGE GROUP DISCUSSION ======== -->
+        <div class="page" id="page2">
+
+            <div class="card warm">
+                <h2>
+                    <div class="icon-circle icon-warm" aria-hidden="true">✦</div>
+                    Large Group Discussion
+                    <span class="timing-badge">15–18 min</span>
+                </h2>
+                <p style="color: var(--slate); margin-bottom: 0.5rem;">
+                    These questions are invitations, not requirements. Follow the group's energy — 
+                    one deep conversation is more valuable than rushing through all five.
+                </p>
+                <div class="pass-reminder" style="margin-bottom: 1.5rem;">
+                    <span class="sym">◇</span>
+                    <div>Passes are always okay. Listening is participating.</div>
+                </div>
+
+                <div class="discussion-stack">
+
+                    <div class="disc-question">
+                        <div class="disc-q-label">Opening Question</div>
+                        <div class="disc-q-text">Has learning about neurodivergence changed how you see yourself — and if so, how? What shifted?</div>
+                    </div>
+
+                    <div class="disc-question">
+                        <div class="disc-q-label">Identity Exploration</div>
+                        <div class="disc-q-text">Are there parts of your neurodivergent identity that feel like a source of pride or strength — even alongside the hard parts?</div>
+                    </div>
+
+                    <div class="disc-question">
+                        <div class="disc-q-label">Internalized Ableism</div>
+                        <div class="disc-q-text">What's one message about yourself that you've started to question or unlearn? Where do you think it came from?</div>
+                    </div>
+
+                    <div class="disc-question">
+                        <div class="disc-q-label">Self-Advocacy</div>
+                        <div class="disc-q-text">Is there a time you successfully advocated for your needs — big or small? What made it possible? What got in the way?</div>
+                    </div>
+
+                    <div class="disc-question">
+                        <div class="disc-q-label">Looking Forward</div>
+                        <div class="disc-q-text">What's one thing — a support, accommodation, or understanding — that you wish more people in your life knew you needed?</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                <button class="btn btn-secondary" onclick="showPage(1)">← Learning</button>
+                <button class="btn" onclick="showPage(3)">Breakouts →</button>
+            </div>
+
+        </div>
+
+        <!-- ======== PAGE 3: ADVOCACY SCENARIO CARDS ======== -->
+        <div class="page" id="page3">
+
+            <div class="card">
+                <h2>
+                    <div class="icon-circle icon-nature" aria-hidden="true">◈</div>
+                    Advocacy Scenario Cards
+                    <span class="timing-badge">15–18 min</span>
+                </h2>
+
+                <p style="color: var(--slate); margin-bottom: 0.5rem; line-height: 1.7;">
+                    We'll look at real-life situations together — the kind that come up all the time for neurodivergent people.
+                    For each scenario, we'll ask: <strong>What's actually happening here? What does this person need? And what could they say or do?</strong>
+                </p>
+                <p style="color: var(--slate); margin-bottom: 1.25rem; line-height: 1.7;">
+                    There are no perfect answers. The goal is to think out loud together.
+                </p>
+
+                <div class="pass-reminder" style="margin-bottom: 1.5rem;">
+                    <span class="sym">◇</span>
+                    <div>React, problem-solve, or just listen — all are valid. Passes always welcome.</div>
+                </div>
+
+                <!-- Card carousel -->
+                <div id="scenarioDisplay" style="margin-bottom: 1.5rem;"></div>
+
+                <!-- Card navigation -->
+                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                    <button class="btn btn-secondary" onclick="prevScenario()" id="prevBtn" style="opacity:0.4; pointer-events:none;">← Previous</button>
+                    <div style="text-align:center;">
+                        <span id="cardCounter" style="font-size:0.9rem; color:var(--slate); font-weight:600;"></span>
+                        <div id="scenarioDots" style="display:flex; gap:0.4rem; justify-content:center; margin-top:0.5rem;"></div>
+                    </div>
+                    <button class="btn" onclick="nextScenario()" id="nextBtn">Next →</button>
+                </div>
+            </div>
+
+            <!-- Discussion prompt for the active scenario -->
+            <div class="card earth" id="scenarioDiscCard">
+                <h2>
+                    <div class="icon-circle icon-earth" aria-hidden="true">✦</div>
+                    Group Discussion
+                </h2>
+                <div class="discussion-stack">
+                    <div class="disc-question">
+                        <div class="disc-q-label">What's Happening</div>
+                        <div class="disc-q-text" id="disc1">What's the real challenge here — is it the situation itself, the other person, the system, or something internal?</div>
+                    </div>
+                    <div class="disc-question">
+                        <div class="disc-q-label">What Does This Person Need</div>
+                        <div class="disc-q-text" id="disc2">What would actually help? What's the need underneath the difficulty?</div>
+                    </div>
+                    <div class="disc-question">
+                        <div class="disc-q-label">What Could They Do or Say</div>
+                        <div class="disc-q-text" id="disc3">What's one thing they could try — a word, a request, a strategy? What would you suggest?</div>
+                    </div>
+                    <div class="disc-question">
+                        <div class="disc-q-label">Personal Resonance</div>
+                        <div class="disc-q-text" id="disc4">Does this scenario feel familiar? What comes up for you when you hear it?</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                <button class="btn btn-secondary" onclick="showPage(2)">← Discussion</button>
+                <button class="btn" onclick="showPage(4)">Self-Advocacy →</button>
+            </div>
+
+        </div>
+
+        <!-- ======== PAGE 4: SELF-ADVOCACY BUILDER ======== -->
+        <div class="page" id="page4">
+
+            <div class="card calm">
+                <h2>
+                    <div class="icon-circle icon-calm" aria-hidden="true">◭</div>
+                    Self-Advocacy Script Builder
+                    <span class="timing-badge">Individual tool</span>
+                </h2>
+
+                <p style="color: var(--slate); margin-bottom: 0.5rem; line-height: 1.7;">
+                    Knowing what you need is the first step. Saying it out loud — in your own words — is the next.
+                    Use this tool to build a short advocacy script you can practice or adapt. 
+                    There's no right answer. You can use this privately or share with a trusted person.
+                </p>
+
+                <div class="pass-reminder" style="margin: 1rem 0 1.5rem;">
+                    <span class="sym">◇</span>
+                    <div>This is completely optional. You can skip this and use the closing page instead — both are valid ways to spend this time.</div>
+                </div>
+
+                <div class="advocacy-builder">
+
+                    <div class="builder-step">
+                        <div class="builder-label">
+                            <div class="step-num-sm">1</div>
+                            What context are you thinking about? (school, work, family, healthcare, social situations...)
+                        </div>
+                        <input type="text" id="adv-context" placeholder="e.g. my workplace, a doctor's appointment, talking to a friend..." />
+                    </div>
+
+                    <div class="builder-step">
+                        <div class="builder-label">
+                            <div class="step-num-sm">2</div>
+                            What's one thing your brain genuinely needs in that context?
+                        </div>
+                        <textarea id="adv-need" placeholder="e.g. written instructions instead of verbal ones, extra processing time before responding, warning before a change of plans..."></textarea>
+                    </div>
+
+                    <div class="builder-step">
+                        <div class="builder-label">
+                            <div class="step-num-sm">3</div>
+                            How does it affect you when that need isn't met? (You don't need to share this — it's for your own clarity)
+                        </div>
+                        <textarea id="adv-impact" placeholder="e.g. I get overwhelmed and shut down, I miss important details, I feel like I'm failing when I'm actually just processing differently..."></textarea>
+                    </div>
+
+                    <div class="builder-step">
+                        <div class="builder-label">
+                            <div class="step-num-sm">4</div>
+                            What's the specific thing you'd like to ask for?
+                        </div>
+                        <textarea id="adv-request" placeholder="e.g. Can you send me a summary after our meeting? Can I have a few minutes to think before I respond? Can you let me know about changes a day ahead?"></textarea>
+                    </div>
+
+                    <div class="builder-step">
+                        <div class="builder-label">
+                            <div class="step-num-sm">5</div>
+                            How much do you want to share about why? (Choose what feels right for this context)
+                        </div>
+                        <select id="adv-disclosure">
+                            <option value="">Select a disclosure level...</option>
+                            <option value="none">No explanation — just the request</option>
+                            <option value="vague">Vague — "the way I process information best"</option>
+                            <option value="general">General — "I'm neurodivergent / have ADHD / autism"</option>
+                            <option value="specific">Specific — I'll share what's most relevant</option>
+                        </select>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 1.5rem;">
+                        <button class="btn" onclick="generateScript()">Build My Script</button>
+                        <button class="btn btn-secondary" onclick="clearScript()">Start Over</button>
+                    </div>
+
+                    <div class="script-output" id="scriptOutput">
+                        <h4>Your Advocacy Script</h4>
+                        <div class="script-text" id="scriptText"></div>
+                        <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--slate); font-style: italic;">
+                            This is a starting point — adapt the words until they feel like yours. 
+                            You might practice it quietly to yourself, write it down, or share it here if you'd like.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                <button class="btn btn-secondary" onclick="showPage(3)">← Breakouts</button>
+                <button class="btn" onclick="showPage(5)">Closing →</button>
+            </div>
+
+        </div>
+
+        <!-- ======== PAGE 5: CLOSING ======== -->
+        <div class="page" id="page5">
+
+            <div class="card">
+                <h2>
+                    <div class="icon-circle icon-nature" aria-hidden="true">◇</div>
+                    Key Takeaways
+                    <span class="timing-badge">5 min</span>
+                </h2>
+
+                <ul class="takeaway-list">
+                    <li>
+                        <span class="takeaway-sym">◆</span>
+                        <div><strong>Your identity is yours to define.</strong> Diagnosis, labels, and community are tools — not verdicts. You get to decide what fits.</div>
+                    </li>
+                    <li>
+                        <span class="takeaway-sym">◆</span>
+                        <div><strong>Late discovery is common — and it makes sense that it's complicated.</strong> Relief, grief, anger, and confusion can all be true at the same time.</div>
+                    </li>
+                    <li>
+                        <span class="takeaway-sym">◆</span>
+                        <div><strong>Internalized ableism isn't your fault.</strong> You absorbed messages from a world that wasn't designed for your brain. Noticing them is the first step to releasing them.</div>
+                    </li>
+                    <li>
+                        <span class="takeaway-sym">◆</span>
+                        <div><strong>Self-advocacy is a skill you can build.</strong> Knowing your needs, believing you deserve support, and finding words for it — all of that can be practiced.</div>
+                    </li>
+                    <li>
+                        <span class="takeaway-sym">◆</span>
+                        <div><strong>You don't owe anyone your full story.</strong> You get to choose who knows what, when, and how much. Disclosure is always your decision.</div>
+                    </li>
+                    <li>
+                        <span class="takeaway-sym">◆</span>
+                        <div><strong>Community matters.</strong> Being understood by people who share your experience is genuinely healing — not just nice to have.</div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Closing checkout -->
+            <div class="card warm">
+                <h2>
+                    <div class="icon-circle icon-warm" aria-hidden="true">✦</div>
+                    Closing Check-Out
+                    <span class="timing-badge">5–7 min</span>
+                </h2>
+
+                <p style="color: var(--slate); margin-bottom: 1.25rem;">
+                    We'll go around one last time. Share your name and one of the following — or pass:
+                </p>
+
+                <div class="checkout-options">
+                    <div class="checkout-option" onclick="selectCheckout(this)">
+                        <span class="checkout-sym">✦</span>
+                        <div class="checkout-label">One word</div>
+                        <div class="checkout-desc">How you're leaving this group</div>
+                    </div>
+                    <div class="checkout-option" onclick="selectCheckout(this)">
+                        <span class="checkout-sym">◈</span>
+                        <div class="checkout-label">One thing</div>
+                        <div class="checkout-desc">You're taking with you from today</div>
+                    </div>
+                    <div class="checkout-option" onclick="selectCheckout(this)">
+                        <span class="checkout-sym">◆</span>
+                        <div class="checkout-label">One step</div>
+                        <div class="checkout-desc">You might take this week in your own advocacy</div>
+                    </div>
+                    <div class="checkout-option" onclick="selectCheckout(this)">
+                        <span class="checkout-sym">◇</span>
+                        <div class="checkout-label">Pass</div>
+                        <div class="checkout-desc">Simply: "I'm here, and that's enough"</div>
+                    </div>
+                </div>
+
+                <div class="pass-reminder" style="margin-top: 1.5rem;">
+                    <span class="sym">◇</span>
+                    <div>
+                        <strong>Facilitator closing:</strong> Thank you for being here and for the courage it takes to explore identity — 
+                        which is personal, complicated, and still unfolding for all of us. You belong here, just as you are.
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                <button class="btn btn-secondary" onclick="showPage(4)">← Self-Advocacy</button>
+                <button class="btn" onclick="showPage(0)">Start Over ↺</button>
+            </div>
+
+        </div>
+
+        <!-- Crisis footer -->
+        <div class="crisis-footer">
+            <strong>Support is always available.</strong> 
+            If you're struggling, please reach out to your treatment team, a trusted person, or a crisis line.
+            Crisis Text Line: <strong>Text HOME to 741741</strong> &nbsp;|&nbsp; 
+            988 Suicide & Crisis Lifeline: <strong>Call or text 988</strong>
+        </div>
+
+    </div>
+
+    <script>
+        let currentPage = 0;
+        const totalPages = 6;
+
+        function showPage(index, btn, dotIndex) {
+            // Update pages
+            document.querySelectorAll('.page').forEach((p, i) => {
+                p.classList.toggle('active', i === index);
+            });
+
+            // Update nav pills
+            if (btn) {
+                document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+            } else {
+                document.querySelectorAll('.nav-pill').forEach((p, i) => {
+                    p.classList.toggle('active', i === index);
+                });
+            }
+
+            // Update phase dots
+            document.querySelectorAll('.phase-dot').forEach((d, i) => {
+                d.classList.remove('active', 'done');
+                if (i === index) d.classList.add('active');
+                else if (i < index) d.classList.add('done');
+            });
+
+            currentPage = index;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function togglePsych(header) {
+            const body = header.nextElementSibling;
+            const toggle = header.querySelector('.psych-toggle');
+            const isOpen = body.classList.contains('open');
+
+            body.classList.toggle('open', !isOpen);
+            toggle.classList.toggle('open', !isOpen);
+        }
+
+        function selectCheckout(el) {
+            document.querySelectorAll('.checkout-option').forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        function generateScript() {
+            const context = document.getElementById('adv-context').value.trim();
+            const need = document.getElementById('adv-need').value.trim();
+            const request = document.getElementById('adv-request').value.trim();
+            const disclosure = document.getElementById('adv-disclosure').value;
+
+            if (!need || !request) {
+                alert('Please fill in your need (step 2) and your request (step 4) to build your script.');
+                return;
+            }
+
+            let disclosureLine = '';
+            if (disclosure === 'none') {
+                disclosureLine = '';
+            } else if (disclosure === 'vague') {
+                disclosureLine = 'Because of the way I process information best, ';
+            } else if (disclosure === 'general') {
+                disclosureLine = 'As a neurodivergent person, ';
+            } else if (disclosure === 'specific') {
+                disclosureLine = 'There\'s something about how my brain works that I want to share — ';
+            }
+
+            const contextLine = context ? `When it comes to ${context}, ` : '';
+
+            const script = `${contextLine}I wanted to share something that would really help me. ${disclosureLine}${request}. This would make a real difference in how I'm able to show up and do my best. Would that be possible?`;
+
+            document.getElementById('scriptText').textContent = script;
+            document.getElementById('scriptOutput').classList.add('show');
+            document.getElementById('scriptOutput').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function clearScript() {
+            ['adv-context', 'adv-need', 'adv-impact', 'adv-request'].forEach(id => {
+                document.getElementById(id).value = '';
+            });
+            document.getElementById('adv-disclosure').value = '';
+            document.getElementById('scriptOutput').classList.remove('show');
+        }
+
+        // ---- Scenario Cards ----
+        const scenarios = [
+            {
+                context: "At Work",
+                symbol: "◈",
+                color: "teal",
+                title: "The Last-Minute Meeting",
+                situation: "Your manager sends a message at 9am: \"Can you join a team meeting at 10 to present your project update?\" You freeze. You need prep time to organize your thoughts, but you also don't want to look difficult or unprepared.",
+                hint: "Processing time, written vs verbal communication, advance notice"
+            },
+            {
+                context: "Healthcare",
+                symbol: "◭",
+                color: "purple",
+                title: "The 10-Minute Appointment",
+                situation: "You're at a doctor's appointment with a list of things to discuss. The doctor seems rushed, keeps interrupting, and you leave having only covered one item — and you can't quite remember what they said anyway.",
+                hint: "Written notes, pacing, asking for information in multiple formats"
+            },
+            {
+                context: "With Family",
+                symbol: "✿",
+                color: "rose",
+                title: "The Holiday Gathering",
+                situation: "Your family expects you at a loud, crowded holiday event for several hours. By the 90-minute mark you're completely overstimulated and need to leave — but your relatives take it personally and say you're \"antisocial\" or \"always leave early.\"",
+                hint: "Sensory needs, pre-planning exit strategies, explaining without over-explaining"
+            },
+            {
+                context: "At School",
+                symbol: "◆",
+                color: "sage",
+                title: "The Group Project",
+                situation: "You're assigned a group project. Your group divides tasks verbally and builds a timeline you didn't help create. You struggle to track verbal instructions and deadlines, and your group is getting frustrated with you.",
+                hint: "Written communication, task clarity, self-disclosure to peers"
+            },
+            {
+                context: "Social",
+                symbol: "≋",
+                color: "blue",
+                title: "The Follow-Up Text",
+                situation: "A friend texts you about plans from two weeks ago. You meant to reply but kept forgetting — and now too much time has passed and the longer you wait the more anxious you feel, so you still haven't replied. Your friend thinks you're ignoring them.",
+                hint: "Communication differences, shame spirals, how to repair without a huge explanation"
+            },
+            {
+                context: "At Work",
+                symbol: "◇",
+                color: "teal",
+                title: "Asking for Accommodations",
+                situation: "You know you'd work much better with noise-cancelling headphones and the ability to take short movement breaks — but your workplace hasn't discussed accommodations and you're not sure if you \"qualify,\" whether to disclose, or how to even bring it up.",
+                hint: "Rights, disclosure choice, framing needs positively, who to ask"
+            }
+        ];
+
+        let currentScenario = 0;
+
+        function renderScenario() {
+            const s = scenarios[currentScenario];
+            const colorMap = { teal: 'rgba(94,234,212,0.12)', purple: 'rgba(192,132,252,0.12)', rose: 'rgba(253,164,175,0.12)', sage: 'rgba(135,168,120,0.12)', blue: 'rgba(147,197,253,0.12)' };
+            const borderMap = { teal: 'rgba(94,234,212,0.35)', purple: 'rgba(192,132,252,0.35)', rose: 'rgba(253,164,175,0.45)', sage: 'rgba(135,168,120,0.4)', blue: 'rgba(147,197,253,0.45)' };
+
+            document.getElementById('scenarioDisplay').innerHTML = `
+                <div style="background:${colorMap[s.color]}; border:2px solid ${borderMap[s.color]}; border-radius:18px; padding:1.75rem; animation: slideUp 0.35s ease both;">
+                    <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem; flex-wrap:wrap;">
+                        <span style="font-size:0.78rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--slate); background:white; padding:0.3rem 0.9rem; border-radius:50px; border:1px solid rgba(0,0,0,0.08);">${s.context}</span>
+                        <span style="font-size:1.5rem; color:var(--deep-teal);">${s.symbol}</span>
+                    </div>
+                    <h3 style="color:var(--midnight); font-size:1.25rem; font-weight:700; margin-bottom:0.9rem;">${s.title}</h3>
+                    <p style="color:var(--slate); line-height:1.8; margin-bottom:1rem;">${s.situation}</p>
+                    <div style="background:white; border-radius:10px; padding:0.8rem 1rem; font-size:0.88rem; color:var(--warm-gray);">
+                        <strong style="color:var(--deep-teal);">Themes to explore:</strong> ${s.hint}
+                    </div>
+                </div>`;
+
+            document.getElementById('cardCounter').textContent = `Scenario ${currentScenario + 1} of ${scenarios.length}`;
+
+            const dotsEl = document.getElementById('scenarioDots');
+            dotsEl.innerHTML = scenarios.map((_, i) =>
+                `<div style="width:8px;height:8px;border-radius:50%;background:${i===currentScenario ? 'var(--deep-teal)' : 'rgba(94,234,212,0.25)'};transition:all 0.3s ease;cursor:pointer;" onclick="jumpScenario(${i})"></div>`
+            ).join('');
+
+            document.getElementById('prevBtn').style.opacity = currentScenario === 0 ? '0.4' : '1';
+            document.getElementById('prevBtn').style.pointerEvents = currentScenario === 0 ? 'none' : 'auto';
+            document.getElementById('nextBtn').textContent = currentScenario === scenarios.length - 1 ? 'Done ✓' : 'Next →';
+        }
+
+        function nextScenario() {
+            if (currentScenario < scenarios.length - 1) { currentScenario++; renderScenario(); }
+        }
+
+        function prevScenario() {
+            if (currentScenario > 0) { currentScenario--; renderScenario(); }
+        }
+
+        function jumpScenario(i) {
+            currentScenario = i;
+            renderScenario();
+        }
+
+        // Animate psych cards on load
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.psych-card').forEach((card, i) => {
+                card.style.animationDelay = `${i * 0.08}s`;
+            });
+            renderScenario();
+        });
+    </script>
+</body>
+</html>
